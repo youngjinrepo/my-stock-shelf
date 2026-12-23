@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 620" width="840" height="620">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .frame { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; rx: 8; }
+      .soft { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+      .chip-on { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1.2; rx: 12; }
+      .chip-off { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 12; }
+      .seg-on { fill: #0f172a; rx: 6; }
+      .seg-off { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+      .title { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 12px; fill: #334155; }
+      .label { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 11px; fill: #64748b; }
+      .chip-txt-on { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 600; fill: #1d4ed8; }
+      .chip-txt-off { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 11px; fill: #64748b; }
+      .seg-txt-on { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 600; fill: #ffffff; }
+      .callout { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 600; fill: #1d4ed8; }
+    </style>
+  </defs>
+
+  <rect width="840" height="620" class="bg" />
+  <rect x="20" y="16" width="800" height="588" class="frame" />
+
+  <!-- FR-2 Header -->
+  <rect x="38" y="32" width="764" height="54" class="soft" />
+  <text x="52" y="55" class="sub" font-weight="600">← 책장</text>
+  <text x="114" y="55" class="title">현대백화점</text>
+  <text x="202" y="55" class="label">069960 · KR · KRW · 반기배당</text>
+  <text x="114" y="75" class="sub" font-weight="700">48,500원 (기준일: 2026-12-18)</text>
+  <rect x="520" y="44" width="160" height="28" fill="#ffffff" stroke="#cbd5e1" rx="6" />
+  <text x="532" y="62" class="label">🔍 빠른 종목 전환...</text>
+  <rect x="692" y="44" width="96" height="28" fill="#fef9c3" stroke="#eab308" rx="6" />
+  <text x="740" y="62" text-anchor="middle" class="sub" font-weight="600">★ 책장 저장</text>
+
+  <!-- FR-3 Controls Bar -->
+  <text x="38" y="110" class="callout">FR-3.1~3.4 컨트롤: 기간 · 모드 전환(기본 오버레이) · 금리 3종 · 지표 토글</text>
+
+  <!-- Mode & Period Row -->
+  <rect x="38" y="120" width="84" height="26" class="seg-on" />
+  <text x="80" y="137" text-anchor="middle" class="seg-txt-on">오버레이 (기본)</text>
+  <rect x="126" y="120" width="64" height="26" class="seg-off" />
+  <text x="158" y="137" text-anchor="middle" class="sub">도킹</text>
+
+  <text x="214" y="137" class="label">시중금리:</text>
+  <rect x="268" y="120" width="66" height="26" class="chip-on" />
+  <text x="301" y="137" text-anchor="middle" class="chip-txt-on">국채 3년</text>
+  <rect x="338" y="120" width="68" height="26" class="chip-off" />
+  <text x="372" y="137" text-anchor="middle" class="chip-txt-off">국채 10년</text>
+  <rect x="410" y="120" width="62" height="26" class="chip-off" />
+  <text x="441" y="137" text-anchor="middle" class="chip-txt-off">기준금리</text>
+
+  <text x="598" y="137" class="label">기간:</text>
+  <rect x="632" y="120" width="38" height="26" class="seg-off" />
+  <text x="651" y="137" text-anchor="middle" class="label">3Y</text>
+  <rect x="674" y="120" width="44" height="26" class="seg-on" />
+  <text x="696" y="137" text-anchor="middle" class="seg-txt-on">5Y</text>
+  <rect x="722" y="120" width="40" height="26" class="seg-off" />
+  <text x="742" y="137" text-anchor="middle" class="label">10Y</text>
+  <rect x="766" y="120" width="36" height="26" class="seg-off" />
+  <text x="784" y="137" text-anchor="middle" class="label">최대</text>
+
+  <!-- Indicator Chips Row -->
+  <rect x="38" y="156" width="54" height="24" class="chip-on" />
+  <text x="65" y="172" text-anchor="middle" class="chip-txt-on">● 주가</text>
+  <rect x="98" y="156" width="84" height="24" class="chip-on" />
+  <text x="140" y="172" text-anchor="middle" class="chip-txt-on">● 시가배당률</text>
+  <rect x="188" y="156" width="74" height="24" class="chip-on" />
+  <text x="225" y="172" text-anchor="middle" class="chip-txt-on">● 시중금리</text>
+  <rect x="268" y="156" width="76" height="24" class="chip-off" />
+  <text x="306" y="172" text-anchor="middle" class="chip-txt-off">○ 환율</text>
+
+  <rect x="356" y="156" width="68" height="24" class="chip-on" />
+  <text x="390" y="172" text-anchor="middle" class="chip-txt-on">● EPS(연)</text>
+  <rect x="430" y="156" width="68" height="24" class="chip-on" />
+  <text x="464" y="172" text-anchor="middle" class="chip-txt-on">● DPS(연)</text>
+  <rect x="504" y="156" width="58" height="24" class="chip-off" />
+  <text x="533" y="172" text-anchor="middle" class="chip-txt-off">○ 매출액</text>
+  <rect x="568" y="156" width="68" height="24" class="chip-off" />
+  <text x="602" y="172" text-anchor="middle" class="chip-txt-off">○ 배당성향</text>
+  <rect x="642" y="156" width="82" height="24" class="chip-off" />
+  <text x="683" y="172" text-anchor="middle" class="chip-txt-off">○ 주주환원율</text>
+  <rect x="730" y="156" width="72" height="24" class="chip-off" />
+  <text x="766" y="172" text-anchor="middle" class="chip-txt-off">○ 부채/비율</text>
+
+  <!-- Synced Readout Strip -->
+  <rect x="38" y="190" width="764" height="30" class="soft" />
+  <text x="52" y="209" class="sub" font-weight="600">2026-12  |  주가 48,500원  ·  배당률 3.09%  ·  국고채3Y 2.80% (+0.29%p)  ·  EPS 7,900원  ·  DPS 1,500원</text>
+
+  <!-- Main Unified Chart Box -->
+  <rect x="38" y="228" width="764" height="196" class="box" />
+  <text x="54" y="248" class="label">좌측축: 주가(원)</text>
+  <text x="786" y="248" text-anchor="end" class="label">우측축: 배당률·금리(%)</text>
+
+  <!-- Subtle Overlay Bars (EPS & DPS) -->
+  <rect x="115" y="348" width="26" height="58" fill="#94a3b8" opacity="0.22" rx="3" />
+  <rect x="144" y="376" width="20" height="30" fill="#60a5fa" opacity="0.28" rx="3" />
+  <rect x="255" y="340" width="26" height="66" fill="#94a3b8" opacity="0.22" rx="3" />
+  <rect x="284" y="370" width="20" height="36" fill="#60a5fa" opacity="0.28" rx="3" />
+  <rect x="395" y="352" width="26" height="54" fill="#94a3b8" opacity="0.22" rx="3" />
+  <rect x="424" y="366" width="20" height="40" fill="#60a5fa" opacity="0.28" rx="3" />
+  <rect x="535" y="336" width="26" height="70" fill="#94a3b8" opacity="0.22" rx="3" />
+  <rect x="564" y="362" width="20" height="44" fill="#60a5fa" opacity="0.28" rx="3" />
+  <rect x="675" y="328" width="26" height="78" fill="#94a3b8" opacity="0.22" rx="3" />
+  <rect x="704" y="358" width="20" height="48" fill="#60a5fa" opacity="0.28" rx="3" />
+
+  <!-- Green highlight zone (Yield > Bond) -->
+  <polygon points="620,312 750,276 750,308 620,312" fill="#22c55e" opacity="0.16" />
+
+  <!-- Lines: Price, Yield, Bond -->
+  <polyline points="90,275 180,295 270,325 360,338 450,350 540,305 630,270 750,340" fill="none" stroke="#2563eb" stroke-width="2.5" />
+  <polyline points="90,368 180,350 270,334 360,316 450,304 540,314 630,310 750,276" fill="none" stroke="#16a34a" stroke-width="2.2" />
+  <polyline points="90,340 180,295 270,285 360,298 450,315 540,312 630,308 750,308" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" />
+
+  <!-- Synchronized Crosshair -->
+  <line x1="690" y1="240" x2="690" y2="510" stroke="#0f172a" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+  <text x="696" y="264" class="callout">동기화 세로선</text>
+
+  <text x="140" y="418" text-anchor="middle" class="label">2022</text>
+  <text x="280" y="418" text-anchor="middle" class="label">2023</text>
+  <text x="420" y="418" text-anchor="middle" class="label">2024</text>
+  <text x="560" y="418" text-anchor="middle" class="label">2025</text>
+  <text x="700" y="418" text-anchor="middle" class="label">2026</text>
+
+  <!-- Optional Docked Sub-Pane Illustration -->
+  <rect x="38" y="432" width="764" height="84" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4" rx="8" />
+  <text x="54" y="452" class="callout">[도킹 모드 전환 시] 메인과 같은 X축으로 아래에 찰칵 분리 표시</text>
+  <text x="54" y="470" class="label">예: 매출액(좌축 막대) + EPS·DPS(우축) / 배당성향·주주환원율 / 부채비율 — 단위 차이에 따라 축 자동 분리</text>
+  <rect x="115" y="482" width="38" height="24" fill="#64748b" opacity="0.35" rx="2" />
+  <rect x="255" y="478" width="38" height="28" fill="#64748b" opacity="0.35" rx="2" />
+  <rect x="395" y="484" width="38" height="22" fill="#64748b" opacity="0.35" rx="2" />
+  <rect x="535" y="476" width="38" height="30" fill="#64748b" opacity="0.35" rx="2" />
+  <rect x="675" y="474" width="38" height="32" fill="#3b82f6" opacity="0.55" rx="2" />
+
+  <!-- FR-4 Collapsible Annual Table -->
+  <rect x="38" y="528" width="764" height="62" class="box" />
+  <text x="54" y="551" class="sub" font-weight="700">FR-4 · 연도별 상세 내역 숫자표</text>
+  <text x="784" y="551" text-anchor="end" class="callout">[접기 / 펼치기 ▾]</text>
+  <text x="54" y="574" class="label">FY | 연말주가 | 연말시가배당률 | 매출액 | EPS(↑↓) | DPS(↑↓) | 배당성향 | 총주주환원율 | 부채총계 | 부채비율</text>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 460" width="840" height="460">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .frame { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; rx: 8; }
+      .soft { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; rx: 6; }
+      .pill { fill: #e2e8f0; rx: 10; }
+      .accent-pill { fill: #dcfce7; stroke: #86efac; stroke-width: 1; rx: 10; }
+      .title { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 12px; fill: #475569; }
+      .label { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 11px; fill: #64748b; }
+      .val { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .pos { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11px; font-weight: 600; fill: #15803d; }
+      .callout { font-family: system-ui, -apple-system, 'Malgun Gothic', sans-serif; font-size: 11px; font-weight: 600; fill: #1d4ed8; }
+    </style>
+  </defs>
+
+  <rect width="840" height="460" class="bg" />
+  <rect x="20" y="18" width="800" height="424" class="frame" />
+
+  <!-- Top Header & Search Bar -->
+  <text x="44" y="54" class="title">my-stock-shelf</text>
+  <text x="172" y="54" class="label">내 주식 책장 · 배당 성장 1차 분석</text>
+
+  <!-- Search Input -->
+  <rect x="44" y="72" width="752" height="42" class="soft" />
+  <text x="62" y="97" class="sub">🔍  종목명 또는 티커 검색 (예: 현대백화점, 069960, AAPL, KO)</text>
+  <text x="698" y="97" class="callout">FR-1.1 검색</text>
+
+  <!-- Section Title -->
+  <text x="44" y="144" class="sub" font-weight="700">내 책장 종목 요약 (★ 추가/제거 · 클릭 시 종목 분석 화면 이동)</text>
+  <text x="676" y="144" class="callout">FR-1.2 요약 4요소</text>
+
+  <!-- Card 1 (KR Stock) -->
+  <rect x="44" y="160" width="238" height="252" class="box" />
+  <text x="60" y="186" class="title" font-size="14">현대백화점</text>
+  <text x="248" y="186" class="title" font-size="15" fill="#eab308">★</text>
+  <text x="60" y="204" class="label">069960 · KR · 반기배당</text>
+  <line x1="60" y1="216" x2="266" y2="216" stroke="#e2e8f0" />
+
+  <text x="60" y="236" class="label">① 현재가</text>
+  <text x="266" y="236" text-anchor="end" class="val">48,500원</text>
+
+  <text x="60" y="266" class="label">② 현재 시가배당률</text>
+  <text x="266" y="266" text-anchor="end" class="val">3.09%</text>
+  <text x="266" y="282" text-anchor="end" class="pos">5년 평균 대비 +0.65%p</text>
+
+  <text x="60" y="312" class="label">③ 시중금리 대비 (국고채 3Y)</text>
+  <text x="266" y="312" text-anchor="end" class="pos">+0.29%p</text>
+
+  <text x="60" y="342" class="label">④ 배당 성장 흐름</text>
+  <rect x="60" y="352" width="144" height="24" class="accent-pill" />
+  <text x="72" y="368" class="pos">DPS 5년 연속 ↑</text>
+
+  <text x="163" y="398" text-anchor="middle" class="label">클릭 → 상세 분석 화면</text>
+
+  <!-- Card 2 (US Stock) -->
+  <rect x="301" y="160" width="238" height="252" class="box" />
+  <text x="317" y="186" class="title" font-size="14">Coca-Cola</text>
+  <text x="505" y="186" class="title" font-size="15" fill="#eab308">★</text>
+  <text x="317" y="204" class="label">KO · US · 분기배당</text>
+  <line x1="317" y1="216" x2="523" y2="216" stroke="#e2e8f0" />
+
+  <text x="317" y="236" class="label">① 현재가</text>
+  <text x="523" y="236" text-anchor="end" class="val">$63.40</text>
+
+  <text x="317" y="266" class="label">② 현재 시가배당률</text>
+  <text x="523" y="266" text-anchor="end" class="val">3.12%</text>
+  <text x="523" y="282" text-anchor="end" class="pos">5년 평균 대비 +0.18%p</text>
+
+  <text x="317" y="312" class="label">③ 시중금리 대비 (미국채 10Y)</text>
+  <text x="523" y="312" text-anchor="end" class="sub">-1.05%p</text>
+
+  <text x="317" y="342" class="label">④ 배당 성장 흐름</text>
+  <rect x="317" y="352" width="150" height="24" class="accent-pill" />
+  <text x="329" y="368" class="pos">DPS 10년+ 연속 ↑</text>
+
+  <text x="420" y="398" text-anchor="middle" class="label">클릭 → 상세 분석 화면</text>
+
+  <!-- Card 3 (Placeholder / Addable) -->
+  <rect x="558" y="160" width="238" height="252" class="box" stroke-dasharray="5 4" />
+  <text x="574" y="186" class="title" font-size="14" fill="#64748b">삼성전자 / AAPL ...</text>
+  <text x="762" y="186" class="title" font-size="15" fill="#94a3b8">☆</text>
+  <text x="574" y="204" class="label">기본 프리셋 + 사용자 ★ 종목</text>
+  <line x1="574" y1="216" x2="780" y2="216" stroke="#e2e8f0" />
+  <text x="677" y="284" text-anchor="middle" class="sub">검색으로 새 종목 조회 후</text>
+  <text x="677" y="304" text-anchor="middle" class="sub">★ 버튼으로 책장에 추가/제거</text>
+  <text x="677" y="328" text-anchor="middle" class="label">(브라우저 저장 유지)</text>
+</svg>
