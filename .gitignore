@@ -18,6 +18,7 @@ venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+*.egg-info/
 
 # Node / Next.js
 node_modules/
@@ -32,3 +33,4 @@ npm-debug.log*
 *.sqlite
 *.sqlite3
 .cache/
+backend/data/

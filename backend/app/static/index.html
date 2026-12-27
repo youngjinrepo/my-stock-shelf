@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>my-stock-shelf · 배당·가치 1차 재무 분석</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/vendor/echarts.min.js" defer></script>
+  <script type="module" src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Header (FR-2 + Phase 1 Quick Switcher) -->
+    <header class="app-header card">
+      <div class="header-left">
+        <div class="brand-row">
+          <span class="brand-tag">my-stock-shelf</span>
+          <span class="phase-pill">Phase 1 · 종목 분석</span>
+        </div>
+        <div class="stock-title-row">
+          <h1 id="stock-name">현대백화점</h1>
+          <span id="stock-meta" class="meta-text">069960 · KR · KRW</span>
+          <span id="dividend-freq-badge" class="freq-badge">반기배당</span>
+        </div>
+        <div class="price-row">
+          <strong id="latest-price" class="latest-price">—</strong>
+          <span id="latest-price-date" class="meta-text">기준일: —</span>
+          <span id="header-yield-pill" class="yield-pill" hidden></span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="preset-group" aria-label="샘플 종목 빠른 전환">
+          <button type="button" class="preset-btn active" data-market="KR" data-ticker="069960">
+            KR · 현대백화점 (069960)
+          </button>
+          <button type="button" class="preset-btn" data-market="US" data-ticker="AAPL">
+            US · Apple (AAPL)
+          </button>
+        </div>
+        <form id="direct-ticker-form" class="direct-form">
+          <select id="direct-market" aria-label="시장 선택">
+            <option value="KR">KR</option>
+            <option value="US">US</option>
+          </select>
+          <input
+            id="direct-ticker"
+            type="text"
+            placeholder="티커 입력 (예: 005930, KO)"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-secondary">조회</button>
+          <button type="button" id="refresh-btn" class="btn-ghost" title="캐시 무시하고 최신 데이터 다시 받기">
+            새로고침
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <!-- Warning / Error Banners -->
+    <div id="warning-banner" class="banner banner-warn" hidden></div>
+    <div id="error-banner" class="banner banner-error" hidden>
+      <span id="error-message">데이터를 불러오지 못했습니다.</span>
+      <button type="button" id="retry-btn" class="btn-secondary">다시 시도</button>
+    </div>
+
+    <!-- Main Analysis Workspace -->
+    <main class="analysis-card card">
+      <!-- Row 1: Mode, Benchmark Rate (3 types), Period -->
+      <section class="controls-bar" aria-label="차트 컨트롤">
+        <div class="controls-row controls-row-top">
+          <div class="control-group">
+            <span class="control-label">표시 모드</span>
+            <div class="segmented" role="group" aria-label="표시 모드 전환">
+              <button type="button" class="seg-btn active" data-mode="overlay">오버레이</button>
+              <button type="button" class="seg-btn" data-mode="docking">도킹</button>
+            </div>
+          </div>
+
+          <div class="control-group" id="rate-selector-group">
+            <span class="control-label">시중금리</span>
+            <div class="segmented" role="group" aria-label="시중금리 3종 전환">
+              <button type="button" class="seg-btn rate-btn active" data-rate="policy_rate">기준금리</button>
+              <button type="button" class="seg-btn rate-btn" data-rate="bond_3y">국채 3년</button>
+              <button type="button" class="seg-btn rate-btn" data-rate="bond_10y">국채 10년</button>
+            </div>
+          </div>
+
+          <div class="control-group control-group-right">
+            <span class="control-label">기간</span>
+            <div class="segmented" role="group" aria-label="조회 기간 선택">
+              <button type="button" class="seg-btn period-btn" data-period="3y">3년</button>
+              <button type="button" class="seg-btn period-btn active" data-period="5y">5년</button>
+              <button type="button" class="seg-btn period-btn" data-period="10y">10년</button>
+              <button type="button" class="seg-btn period-btn" data-period="max">최대</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Individual Indicator Toggle Chips -->
+        <div class="controls-row controls-row-chips">
+          <div class="chip-section">
+            <span class="chip-section-label">시계열</span>
+            <div id="timeseries-chips" class="chip-list"></div>
+          </div>
+          <div class="chip-divider"></div>
+          <div class="chip-section">
+            <span class="chip-section-label">연간 재무</span>
+            <div id="annual-chips" class="chip-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Synchronized Hover Readout Strip -->
+      <section class="readout-strip" aria-live="polite">
+        <span id="readout-date" class="readout-date">—</span>
+        <div id="readout-items" class="readout-items">
+          <span class="meta-text">데이터를 불러오는 중입니다...</span>
+        </div>
+      </section>
+
+      <!-- Unified ECharts Container -->
+      <section class="chart-stage">
+        <div id="loading-overlay" class="loading-overlay" hidden>
+          <div class="spinner"></div>
+          <span>종목 데이터를 불러오는 중...</span>
+        </div>
+        <div id="analysis-chart" class="chart-canvas"></div>
+      </section>
+
+      <div class="chart-footnote">
+        <span>* 주가는 액면분할만 반영된 분할보정 종가(Split-Adjusted Close), 시가배당률은 해당 연도 연간 DPS 기준(결산 전 당해 연도는 직전 확정 DPS 유지)이며, 연두색 음영은 시가배당률이 시중금리를 상회하는 구간입니다.</span>
+        <span id="cache-timestamp" class="meta-text"></span>
+      </div>
+    </main>
+
+    <!-- Bottom Collapsible Annual Financial Table (FR-4, default collapsed) -->
+    <section class="table-card card">
+      <button
+        type="button"
+        id="table-toggle-btn"
+        class="table-toggle-header"
+        aria-expanded="false"
+        aria-controls="annual-table-panel"
+      >
+        <div class="table-toggle-title">
+          <strong>연도별 상세 내역 숫자표</strong>
+          <span id="table-range-label" class="meta-text"></span>
+        </div>
+        <span id="table-toggle-indicator" class="toggle-pill">펼치기 ▾</span>
+      </button>
+
+      <div id="annual-table-panel" class="table-panel" hidden>
+        <div class="table-scroll">
+          <table class="financial-table">
+            <thead>
+              <tr>
+                <th>연도 (FY)</th>
+                <th class="num">연말 주가</th>
+                <th class="num">연말 시가배당률</th>
+                <th class="num">매출액</th>
+                <th class="num">EPS</th>
+                <th class="num">DPS</th>
+                <th class="num">배당성향</th>
+                <th class="num">총주주환원율</th>
+                <th class="num">부채총계</th>
+                <th class="num">부채비율</th>
+              </tr>
+            </thead>
+            <tbody id="annual-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
