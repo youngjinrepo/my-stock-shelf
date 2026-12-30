@@ -6,12 +6,15 @@
 
 ---
 
-## 현재 진행 현황 (2026-12-27)
+## 현재 진행 현황 (2026-12-30)
 
-- **Phase 1 완료 (`TC-D1 ~ D3`, `TC-V1 ~ V4` 통과)**
+- **Phase 1 완료 (`TC-D1 ~ D3`, `TC-V1 ~ V4` 전체 통과)**
   - **도메인 계산 엔진 (`backend/app/domain/`)**: 분할보정 종가 원칙, 연간 DPS 기준 시가배당률, 금리 스프레드, 배당성향·총주주환원율·부채비율 및 예외 규칙(`적자 (계산 불가)`, `미제공 (—)`, `자본잠식`) 구현 + 오프라인 단위 테스트(`14 passed`)
   - **공식 무료 API 어댑터 & SQLite 캐시 (`backend/app/providers/`, `backend/app/storage/`)**: `yfinance` · Open DART · SEC EDGAR · 한국은행 ECOS · FRED 연동 완료, `KR:069960`(현대백화점) · `US:AAPL` 실데이터 통합 테스트 통과(`2 passed`, 경고 0건)
-  - **종목 분석 웹 화면 (`backend/app/static/`)**: FastAPI 정적 서빙 + Apache ECharts 통합 차트(기본 `기준금리` · `5년` · `오버레이` ↔ `도킹` 전환 · 단위별 패널 분리 · 동기화 크로스헤어 · 배당률>금리 음영) + 하단 접이식 연도별 상세 숫자표 구현 및 브라우저 검증 완료
+  - **종목 분석 웹 화면 (`backend/app/static/`)**: FastAPI 정적 서빙 + Apache ECharts 통합 차트(기본 `기준금리` · `5년` · `오버레이` ↔ `도킹` 전환 · 단위별 패널 분리 · 동기화 크로스헤어 · 배당률>금리 음영 · **기간별 시가배당률 평균/최고/최저 기준선(`FR-3.6`)**) + **하단 기본 펼침 연도별 상세 숫자표(`FR-4`)** 구현 및 브라우저 검증 완료
+- **Phase 2 준비 중 (책장 홈 · 검색 · 저장)**
+  - 한·미 종목 검색 방식 확정: DART/SEC 로컬 캐시 기반 **부분 일치 자동완성**
+  - 책장 홈 화면(와꾸) 시안 3종 정리 완료 ([03-phase2-shelf-home.md](./docs/brainstorming/03-phase2-shelf-home.md))
 
 ---
 
@@ -46,10 +49,10 @@
 ## 다음 단계 (Next Steps — 이어서 할 일)
 
 ### 1. Phase 2 — 책장 홈 · 검색 · 저장 (`FR-1`)
-- [ ] [spec.md](./docs/specs/spec.md) 5.2절의 `AC-P2-1`(한·미 종목 검색), `AC-P2-2`(책장 요약 카드 · `★` 저장)을 Given-When-Then 통과 기준으로 구체화
-  - 확정할 세부 기준: "최근 5년 평균 배당률" 계산 기준, "DPS 연속 증액/동결/감소" 판정 규칙, 부분 일치 검색 허용 여부
+- [x] 한·미 종목 검색 방식 확정: DART/SEC 로컬 캐시 기반 **부분 일치 자동완성**
+- [ ] [03-phase2-shelf-home.md](./docs/brainstorming/03-phase2-shelf-home.md)의 와꾸 시안(A/B/C), 배당 성장 배지 표기, 5년 평균 기준, 초기 프리셋 확정 후 [spec.md](./docs/specs/spec.md) 5.2절 통과 기준 구체화
 - [ ] 한·미 종목 검색 API 구현 (DART `dart_corp_codes.json` + SEC `sec_tickers.json` 로컬 캐시 활용 → 외부 호출 없이 즉시 검색 가능)
-- [ ] 책장 홈 화면 구현: 검색창 + 관심/대표 종목 요약 카드 + `★` 저장/해제 (SQLite `shelf_items` 테이블 연동)
+- [ ] 책장 홈 화면 구현: 검색창 + 관심/대표 종목 요약 + `★` 저장/해제 (SQLite `shelf_items` 테이블 연동)
 
 ### 2. Phase 1 실사용 검증 & 소소한 개선 (필요 시)
 - [ ] 다양한 유형 종목 추가 검증: 월배당 ETF(`SCHD`, `O`), 무배당 성장주, 금융주(은행/지주 DART 계정과목 `영업수익` 매핑 확인), 일본/신규상장 등 짧은 이력 종목
@@ -63,9 +66,10 @@
 
 ## 문서 구조
 
-- **브레인스토밍 (0단계)**
+- **브레인스토밍 (0단계 & 추후 확장)**
   - [초기 브레인스토밍 노트](./docs/brainstorming/01-initial-ideas.md)
   - [화면 구성 & 지표 브레인스토밍](./docs/brainstorming/02-screen-and-metrics.md)
+  - [Phase 2 책장 홈 시안 노트](./docs/brainstorming/03-phase2-shelf-home.md)
 - **SDD 스펙 (1~2단계)**
   - [도메인 정의서 (`domain.md`)](./docs/specs/domain.md) — 용어 사전, 계산 공식, 예외 규칙
   - [기능 명세서 (`spec.md`)](./docs/specs/spec.md) — v1 범위, 사용자 흐름, 와이어프레임, 통과 기준
