@@ -26,6 +26,7 @@
           <strong id="latest-price" class="latest-price">—</strong>
           <span id="latest-price-date" class="meta-text">기준일: —</span>
           <span id="header-yield-pill" class="yield-pill" hidden></span>
+          <span id="header-yield-range-pill" class="yield-pill range" hidden></span>
         </div>
       </div>
 
@@ -134,23 +135,23 @@
       </div>
     </main>
 
-    <!-- Bottom Collapsible Annual Financial Table (FR-4, default collapsed) -->
+    <!-- Bottom Collapsible Annual Financial Table (FR-4, default expanded) -->
     <section class="table-card card">
       <button
         type="button"
         id="table-toggle-btn"
         class="table-toggle-header"
-        aria-expanded="false"
+        aria-expanded="true"
         aria-controls="annual-table-panel"
       >
         <div class="table-toggle-title">
           <strong>연도별 상세 내역 숫자표</strong>
           <span id="table-range-label" class="meta-text"></span>
         </div>
-        <span id="table-toggle-indicator" class="toggle-pill">펼치기 ▾</span>
+        <span id="table-toggle-indicator" class="toggle-pill">접기 ▴</span>
       </button>
 
-      <div id="annual-table-panel" class="table-panel" hidden>
+      <div id="annual-table-panel" class="table-panel">
         <div class="table-scroll">
           <table class="financial-table">
             <thead>

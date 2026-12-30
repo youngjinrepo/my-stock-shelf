@@ -36,6 +36,110 @@ const DOCK_GROUPS = [
   { key: "ratio_pct", title: "주주환원 · 재무비율 (%)" },
 ];
 
+export const PERIOD_LABELS = {
+  "3y": "3년",
+  "5y": "5년",
+  "10y": "10년",
+  max: "역대",
+};
+
+export function computeYieldStats(timeseries) {
+  if (!Array.isArray(timeseries) || timeseries.length === 0) return null;
+  let sum = 0;
+  let count = 0;
+  let min = Infinity;
+  let max = -Infinity;
+
+  for (const pt of timeseries) {
+    const v = pt && pt.dividend_yield;
+    if (typeof v !== "number" || !Number.isFinite(v)) continue;
+    sum += v;
+    count += 1;
+    if (v < min) min = v;
+    if (v > max) max = v;
+  }
+
+  if (count === 0 || max <= 0) return null;
+  return {
+    avg: sum / count,
+    min,
+    max,
+    count,
+  };
+}
+
+function buildYieldMarkLines(yieldStats, period) {
+  if (!yieldStats) return undefined;
+  const pLabel = PERIOD_LABELS[period] || "기간";
+  const isFlat = Math.abs(yieldStats.max - yieldStats.min) < 0.005;
+
+  const lines = [
+    {
+      name: "평균",
+      yAxis: Number(yieldStats.avg.toFixed(4)),
+      lineStyle: { color: "#16a34a", type: "dashed", width: 1.6, opacity: 0.9 },
+      label: {
+        show: true,
+        position: "insideEndTop",
+        formatter: `${pLabel} 평균 ${yieldStats.avg.toFixed(2)}%`,
+        color: "#166534",
+        backgroundColor: "rgba(236, 253, 245, 0.92)",
+        borderColor: "#bbf7d0",
+        borderWidth: 1,
+        borderRadius: 4,
+        padding: [2, 6],
+        fontSize: 11,
+        fontWeight: 700,
+      },
+    },
+  ];
+
+  if (!isFlat) {
+    lines.push(
+      {
+        name: "최고",
+        yAxis: Number(yieldStats.max.toFixed(4)),
+        lineStyle: { color: "#15803d", type: "dotted", width: 1.2, opacity: 0.65 },
+        label: {
+          show: true,
+          position: "insideStartBottom",
+          formatter: `${pLabel} 최고 ${yieldStats.max.toFixed(2)}%`,
+          color: "#15803d",
+          backgroundColor: "rgba(255, 255, 255, 0.85)",
+          borderRadius: 3,
+          padding: [1, 5],
+          fontSize: 11,
+          fontWeight: 600,
+        },
+      },
+      {
+        name: "최저",
+        yAxis: Number(yieldStats.min.toFixed(4)),
+        lineStyle: { color: "#64748b", type: "dotted", width: 1.2, opacity: 0.65 },
+        label: {
+          show: true,
+          position: "insideStartTop",
+          formatter: `${pLabel} 최저 ${yieldStats.min.toFixed(2)}%`,
+          color: "#475569",
+          backgroundColor: "rgba(255, 255, 255, 0.85)",
+          borderRadius: 3,
+          padding: [1, 5],
+          fontSize: 11,
+          fontWeight: 600,
+        },
+      }
+    );
+  }
+
+  return {
+    silent: true,
+    symbol: ["none", "none"],
+    animation: false,
+    z: 10,
+    data: lines,
+  };
+}
+
 export function extractAnnualMetricValue(row, key) {
   if (!row) return null;
   if (key === "payout_ratio" || key === "total_payout_ratio" || key === "debt_ratio") {
@@ -151,10 +255,11 @@ export class AnalysisChartController {
 
   render(data, state) {
     const { timeseries, annual_financials: annualRows, stock } = data;
-    const { mode, rateType, activeMetrics } = state;
+    const { mode, rateType, activeMetrics, period, showYieldBands = true } = state;
     const currency = stock.currency;
     const market = stock.market;
     const rateLabel = (RATE_LABELS[market] && RATE_LABELS[market][rateType]) || "시중금리";
+    const yieldStats = computeYieldStats(timeseries);
 
     const dates = timeseries.map((p) => p.date);
     this._lastDatesLen = dates.length;
@@ -275,6 +380,7 @@ export class AnalysisChartController {
 
     if (showYield) {
       const markAreaData = showRate ? buildPositiveSpreadAreas(timeseries, rateType) : [];
+      const markLineConfig = showYieldBands ? buildYieldMarkLines(yieldStats, period) : undefined;
       series.push({
         id: "dividend_yield",
         name: "시가배당률 (연간)",
@@ -286,6 +392,7 @@ export class AnalysisChartController {
         lineStyle: { color: "#16a34a", width: 2.0 },
         itemStyle: { color: "#16a34a" },
         z: 6,
+        markLine: markLineConfig,
         markArea:
           markAreaData.length > 0
             ? {
@@ -537,6 +644,7 @@ export class AnalysisChartController {
     this.containerEl.dataset.gridCount = String(grids.length);
     this.containerEl.dataset.activeSeries = series.map((s) => s.id).join(",");
     this.containerEl.dataset.dockGroups = activeDockGroups.map((g) => g.key).join(",");
+    this.containerEl.dataset.yieldBands = String(Boolean(showYield && showYieldBands && yieldStats));
 
     this.chart.setOption(option, true);
     this.chart.resize({ height: totalHeight });

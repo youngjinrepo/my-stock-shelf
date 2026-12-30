@@ -148,6 +148,12 @@ body {
   border: 1px solid var(--border);
 }
 
+.yield-pill.range {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px dashed #86efac;
+}
+
 .header-right {
   display: flex;
   flex-direction: column;
@@ -399,6 +405,22 @@ body {
 
 .metric-chip.active .chip-dot {
   background: var(--chip-color, var(--primary));
+}
+
+.metric-chip:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.chip-dash {
+  width: 12px;
+  height: 0;
+  border-top: 2px dashed #cbd5e1;
+  flex-shrink: 0;
+}
+
+.metric-chip.active .chip-dash {
+  border-top-color: var(--chip-color, var(--green));
 }
 
 /* Synchronized Readout Strip */

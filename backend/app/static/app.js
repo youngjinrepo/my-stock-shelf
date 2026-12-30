@@ -6,6 +6,8 @@
 import {
   AnalysisChartController,
   ANNUAL_METRICS,
+  computeYieldStats,
+  PERIOD_LABELS,
   TIMESERIES_METRICS,
 } from "./chart.js";
 import {
@@ -34,7 +36,8 @@ const state = {
   mode: "overlay",
   rateType: "policy_rate",
   activeMetrics: new Set(DEFAULT_ACTIVE_METRICS),
-  tableOpen: false, // FR-4 & TC-V1: collapsed by default
+  showYieldBands: true, // FR-3.6: period avg/max/min yield reference lines
+  tableOpen: true, // FR-4 & TC-V1: expanded by default
   data: null,
   hoverIndex: null,
 };
@@ -46,6 +49,7 @@ const elFreqBadge = document.getElementById("dividend-freq-badge");
 const elLatestPrice = document.getElementById("latest-price");
 const elLatestDate = document.getElementById("latest-price-date");
 const elHeaderYieldPill = document.getElementById("header-yield-pill");
+const elHeaderYieldRangePill = document.getElementById("header-yield-range-pill");
 const elWarningBanner = document.getElementById("warning-banner");
 const elErrorBanner = document.getElementById("error-banner");
 const elErrorMessage = document.getElementById("error-message");
@@ -71,6 +75,21 @@ function initChips() {
   for (const m of TIMESERIES_METRICS) {
     elTimeseriesChips.appendChild(createChipButton(m));
   }
+
+  // FR-3.6: Dividend yield period reference lines (avg / max / min) toggle chip
+  const bandBtn = document.createElement("button");
+  bandBtn.type = "button";
+  bandBtn.id = "yield-band-chip";
+  bandBtn.className = "metric-chip band-chip active";
+  bandBtn.style.setProperty("--chip-color", "#16a34a");
+  bandBtn.setAttribute("aria-pressed", String(state.showYieldBands));
+  bandBtn.innerHTML = `<span class="chip-dash"></span><span>배당률 기준선 (평균·최고·최저)</span>`;
+  bandBtn.addEventListener("click", () => {
+    state.showYieldBands = !state.showYieldBands;
+    syncControlsUI();
+    renderAllVisuals();
+  });
+  elTimeseriesChips.appendChild(bandBtn);
 
   elAnnualChips.innerHTML = "";
   for (const m of ANNUAL_METRICS) {
@@ -126,11 +145,20 @@ function syncControlsUI() {
   });
 
   // Metric chips
-  document.querySelectorAll(".metric-chip").forEach((btn) => {
+  document.querySelectorAll(".metric-chip[data-metric]").forEach((btn) => {
     const isOn = state.activeMetrics.has(btn.dataset.metric);
     btn.classList.toggle("active", isOn);
     btn.setAttribute("aria-pressed", String(isOn));
   });
+
+  // Yield reference line toggle chip (depends on dividend_yield being active)
+  const bandChip = document.getElementById("yield-band-chip");
+  if (bandChip) {
+    const yieldOn = state.activeMetrics.has("dividend_yield");
+    bandChip.disabled = !yieldOn;
+    bandChip.classList.toggle("active", yieldOn && state.showYieldBands);
+    bandChip.setAttribute("aria-pressed", String(yieldOn && state.showYieldBands));
+  }
 
   // Collapsible table
   elTableToggleBtn.setAttribute("aria-expanded", String(state.tableOpen));
@@ -164,6 +192,15 @@ function renderHeader() {
     elHeaderYieldPill.textContent = `시가배당률 ${lastPt.dividend_yield.toFixed(2)}% · ${rateLabel} 대비 ${formatSpread(spread)}`;
   } else {
     elHeaderYieldPill.hidden = true;
+  }
+
+  const yieldStats = computeYieldStats(timeseries);
+  if (yieldStats) {
+    const pLabel = PERIOD_LABELS[state.period] || "기간";
+    elHeaderYieldRangePill.hidden = false;
+    elHeaderYieldRangePill.textContent = `${pLabel} 평균 ${yieldStats.avg.toFixed(2)}% (최저 ${yieldStats.min.toFixed(2)}% ~ 최고 ${yieldStats.max.toFixed(2)}%)`;
+  } else {
+    elHeaderYieldRangePill.hidden = true;
   }
 
   if (meta.warnings && meta.warnings.length > 0) {
